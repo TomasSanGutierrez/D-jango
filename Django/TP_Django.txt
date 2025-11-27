@@ -1,0 +1,10 @@
+﻿TRABAJO PRÁCTICO  
+PROYECTO E IMPLEMENTACION  
+PROYECTO E IMPLEMENTACION SISTEMAS COMPUTACIONALES  TEMA: FRameworks Python 
+FRameworks Python -Instalación y Prueba Django  
+Instrucciones :  
+Instalar el framework , siguiendo en principio las instrucciones de la Guia  
+Instalar el framework , siguiendo en principio las instrucciones de la Guia  Django_tutorial.pdf subida como material del classroom.  
+subida como material del classroom.  
+Avanzar hasta el punto donde se pueda ver en  
+Avanzar hasta el punto donde se pueda ver en http://localhost:8080/admin la siguiente pantalla.

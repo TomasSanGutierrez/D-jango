@@ -1,0 +1,724 @@
+﻿Django  
+REF: https://docs.djangoproject.com/en/4.0/ 
+REF: https://developer.mozilla.org/es/docs/Learn/Server 
+side/Django/development_environment 
+https://github.com/mdn/django-locallibrary-tutorial/blob/main/README.md  
+Guía de instalación rápida  
+Antes de que pueda usar Django, deberá instalarlo. Disponemos de una completa guía de instalación que  cubre todas las posibilidades; esta guía lo guiará a una instalación mínima que funcionará mientras  recorre la introducción.  
+Instalar Python  
+Al ser un marco web de Python, Django requiere Python. Consulte ¿Qué versión de Python puedo usar  con Django? para detalles. Python incluye una base de datos liviana llamada SQLite , por lo que no  necesitará configurar una base de datos todavía.  
+Obtenga la última versión de Python en https://www.python.org/downloads/ o con el administrador de  paquetes de su sistema operativo.  
+Puede verificar que Python esté instalado escribiendo python desde su shell; deberías ver algo como:  Python 3.x.y  
+[GCC 4.x] on linux  
+Type "help", "copyright", "credits" or "license" for more information. >>> 
+Configurar una base de datos  
+Haga que su base de datos funcione  
+Si planea usar la funcionalidad API de base de datos de Django, deberá asegurarse de que se esté  ejecutando un servidor de base de datos. Django admite muchos servidores de bases de datos diferentes  y es oficialmente compatible con PostgreSQL , MariaDB , MySQL , Oracle y SQLite .  
+Si está desarrollando un proyecto pequeño o algo que no planea implementar en un entorno de  producción, SQLite es generalmente la mejor opción, ya que no requiere ejecutar un servidor  separado. Sin embargo, SQLite tiene muchas diferencias con otras bases de datos, por lo que si está  trabajando en algo sustancial, se recomienda desarrollar con la misma base de datos que planea usar en  producción.  
+Además de las bases de datos admitidas oficialmente, existen backends proporcionados por terceros que  le permiten usar otras bases de datos con Django.  
+Además de un backend de base de datos, deberá asegurarse de que sus enlaces de base de datos de  Python estén instalados. 
+ Si usa PostgreSQL, necesitará el paquete psycopg2 . Consulte las notas de PostgreSQL para  obtener más detalles.  
+ Si usa MySQL o MariaDB, necesitará un controlador API de base de datos  
+como mysqlclient. Consulte las notas del backend de MySQL para obtener más información.   Si está utilizando SQLite, es posible que desee leer las notas de back-end de SQLite .  
+ Si usa Oracle, necesitará una copia de cx_Oracle , pero lea las notas del backend de Oracle para  obtener detalles sobre las versiones compatibles de Oracle y cx_Oracle.  
+ Si está utilizando un backend de terceros no oficial, consulte la documentación proporcionada  para conocer los requisitos adicionales.  
+Si planea usar el comando de Django para crear automáticamente tablas de base de datos para sus  modelos (después de instalar primero Django y crear un proyecto), deberá asegurarse de que Django  tenga permiso para crear y modificar tablas en la base de datos que está usando; si planea crear  manualmente las tablas, puede otorgar permisos Django , y . Después de crear un usuario de la base de  datos con estos permisos, especificará los detalles en el archivo de configuración de su proyecto;  consulte los detalles.manage.py migrateSELECT INSERT UPDATE DELETE DATABASES
+	
+
+
+
+Si está utilizando el marco de prueba de Django para probar las consultas de la base de datos, Django  necesitará permiso para crear una base de datos de prueba.  
+Este paso solo es necesario si desea trabajar con un motor de base de datos "grande" como PostgreSQL,  MariaDB, MySQL u Oracle. Para instalar dicha base de datos, consulte la información de instalación de la  base de datos .  
+Instalar Django  
+Tienes tres opciones para instalar Django:  
+ Instale una versión oficial . Este es el mejor enfoque para la mayoría de los usuarios.   Instale una versión de Django proporcionada por la distribución de su sistema operativo .  
+ Instale la última versión de desarrollo . Esta opción es para entusiastas que desean las últimas y  mejores características y no tienen miedo de ejecutar código nuevo. Es posible que encuentre  nuevos errores en la versión de desarrollo, pero informarlos ayuda al desarrollo de  Django. Además, es menos probable que las versiones de paquetes de terceros sean compatibles  con la versión de desarrollo que con la versión estable más reciente.  
+¡Consulte siempre la documentación que corresponda a la versión de Django que esté utilizando!  
+Si realiza cualquiera de los dos primeros pasos, esté atento a las partes de la documentación marcadas  como nuevas en la versión de desarrollo . Esa frase señala funciones que solo están disponibles en las  versiones de desarrollo de Django, y es probable que no funcionen con una versión oficial. 
+Instalar el código Django  
+Las instrucciones de instalación son ligeramente diferentes dependiendo de si está instalando un paquete  específico de distribución, descargando la última versión oficial o buscando la última versión de desarrollo.  
+Instalar una versión oficial con pip 
+Esta es la forma recomendada de instalar Django.  
+1. Instalar pip . Lo más fácil es usar el instalador pip independiente . Si su distribución ya tiene pip  instalado, es posible que deba actualizarla si está desactualizada. Si está desactualizado, lo sabrá  porque la instalación no funcionará.  
+2. Echa un vistazo a venv . Esta herramienta proporciona entornos de Python aislados, que son más  prácticos que instalar paquetes en todo el sistema. También permite instalar paquetes sin  privilegios de administrador. El tutorial de contribución explica cómo crear un entorno virtual.  
+3. Después de haber creado y activado un entorno virtual, ingrese el comando:  $ python -m pip install Django  
+Instalar un paquete específico de distribución  
+Consulte las notas específicas de la distribución para ver si su plataforma/distribución proporciona  paquetes/instaladores oficiales de Django. Los paquetes proporcionados por distribución generalmente  permitirán la instalación automática de dependencias y rutas de actualización admitidas; sin embargo,  estos paquetes rara vez contendrán la última versión de Django.  
+Instalando la versión de desarrollo  
+Seguimiento del desarrollo de Django  
+Si decide utilizar la última versión de desarrollo de Django, querrá prestar mucha atención a la línea de  tiempo de desarrollo y querrá estar atento a las notas de la versión para la próxima versión . Esto lo  ayudará a estar al tanto de las nuevas funciones que desee usar, así como de los cambios que deberá  realizar en su código al actualizar su copia de Django. (Para versiones estables, cualquier cambio  necesario se documenta en las notas de la versión).  
+Si desea poder actualizar su código Django ocasionalmente con las últimas correcciones de errores y  mejoras, siga estas instrucciones:  
+1. Asegúrese de tener Git instalado y de poder ejecutar sus comandos desde un shell. (Ingrese en  un indicador de shell para probar esto).git help 
+2. Echa un vistazo a la rama de desarrollo principal de Django así:  
+$ git clone https://github.com/django/django.git  
+Esto creará un directorio django en su directorio actual.  
+3. Asegúrese de que el intérprete de Python pueda cargar el código de Django. La forma más  conveniente de hacer esto es usar un entorno virtual y pip . El tutorial de contribución explica  cómo crear un entorno virtual.  
+4. Después de configurar y activar el entorno virtual, ejecute el siguiente comando:  $ python -m pip install -e django/ 
+Esto hará que el código de Django sea importable y también hará que el comando django-admin de la utilidad esté disponible. En otras palabras, ¡ya está todo listo!  
+Ref : https://docs.djangoproject.com/en/4.0/ref/django-admin/  
+Cuando desee actualizar su copia del código fuente de Django, ejecute el comando desde  el directorio. Cuando hagas esto, Git descargará cualquier cambio.git pulldjango 
+Verificando  
+Para verificar que Python puede ver Django, escriba python desde su shell. Luego, en el indicador de  Python, intente importar Django:  
+>>> import django  
+>>> print(django.get_version())  
+4.0  
+Es posible que tenga instalada otra versión de Django.  
+Creando un proyecto  
+La prueba anterior funciona, pero no es muy divertida. Una comprobación más interesante es crear un  esqueleto de proyecto y ver si funciona. Para hacer ésto, navega primero en tu consola de  comandos/terminal a donde quieras almacenar tus aplicaciones Django. Crea una carpeta para la  comprobación de tu sitio y navega a ella.  
+Django-admin : en el Shell del sistema operativo ,verificar que funciona la  herramienta django-admin , por ejemplo :  
+$ django-admin help  
+Si este comando no funciona , revisar si en el path del sistema se encuentra la ruta  correcta de la utilidad.Deberia verse algo como :  
+C:\Users\Alumno\AppData\Local\Programs\Python\Python36\Lib\site packages\django\bin\ 
+	
+
+
+
+md django-test  
+cd django-test 
+Puedes crear a continuación un nuevo esqueleto de sitio llamado "mytestsite" usando la  herramienta django-admin como se muestra a continuación. Después de crear el sitio puedes navegar a  la carpeta donde encontrarás el script principal para la gestión de proyectos, llamado manage.py. 
+django-admin startproject mytestsite  
+cd mytestsite  
+Si no funciona hacer :  
+Pyhton –m django startproject mytestsite  cd mytestsite 
+Podemos arrancar el servidor web de desarrollo desde esta carpeta usando manage.py y el  comando runserver, como se muestra.  
+$ python manage.py runserver  
+Performing system checks...  
+System check identified no issues (0 silenced).  
+You have 13 unapplied migration(s). Your project may not work  properly until you apply the migrations for app(s): admin, auth,  contenttypes, sessions.  
+Run 'python manage.py migrate' to apply them.  
+September 19, 2016 - 23:31:14  
+Django version 1.10.1, using settings 'mysite.settings'  Starting development server at http://127.0.0.1:8000/  Quit the server with CONTROL-C.  
+Una vez que tengas funcionando el servidor puedes ver el sitio navegando a la siguiente URL en tu  explorador web local : http://127.0.0.1:8000/. Deberías ver un sitio parecido a este: 
+  
+
+Tutorial Django: El Sitio Web de La Biblioteca Local  Visión general  
+Bienvenidos al tutorial de MDN sobre la "Biblioteca Local" Django en el que desarrollaremos un sitio  web que podría usarse para gestionar el catálogo de una biblioteca local.  
+En esta serie de tutoriales:  
+ Usarás las herramientas de Django para crear el esqueleto de un sitio web y una aplicación.   Arrancarás y pararás el servidor de desarrollo.  
+ Crearás modelos para representar los datos de tu aplicación.  
+ Usarás el sitio de administración de Django para rellenar los datos de tu sitio.   Crearás views para recuperar datos específicos en respuesta a diferentes peticiones, y  plantillas para renderizar los datos como HTML que serán presentados en pantalla por el  explorador web.  
+ Crearás mapeadores para asociar los diferentes patrones URL con views específicas.   Añadirás autorizaciones de usuario y sesiones para controlar el comportamiento del sitio y  acceso al mismo.  
+ Trabajarás con formularios.  
+ Escribirás código para comprobar tu aplicación.  
+ Usarás la seguridad de Django con eficacia.  
+ Desplegarás tu aplicación a producción.  
+Has aprendido algo de estos tópicos ya, y tocado otros brevemente. Al final de esta serie de  tutoriales sabrás lo suficiente para desarrollar aplicaciones simples Django por tí mismo.  
+El sitio web de la Biblioteca Local  
+BibliotecaLocal es el nombre del sitio web que crearemos para evolucionar a lo largo del curso de  esta serie de tutoriales. Como habrás supuesto, el propósito de este sitio web es proporcionar un  catálogo online para una pequeña biblioteca local, en la que los usuarios pueden explorar los libros  disponibles y gestionar sus cuentas.  
+Este ejemplo ha sido seleccionado cuidadosamente porque puede escalar para mostrar tanto mucho  detalle como poco según necesitemos, y puede usarse para mostrar casi cualquier característica de  Django. Más importante aún, nos permite proporcionar un camino guiado a través de las  funcionalidades más importantes del framework web Django:  
+ En los primeros artículos del tutorial definiremos una blibioteca simple para explorar sólo que  podrán usar sus miembros para encontrar qué libros están disponibles. Esto nos permitirá  explorar las operaciones que son comunes a casi todos los sitios web: lectura y presentación  de los contenidos de una base de datos.  
+ A medida que progresemos, el ejemplo de la biblioteca demostrará características más  avanzadas de Django. Por ejemplo podremos extender la biblioteca para permitir a los  usuarios reservar libros, y usar ésto para demostrar cómo se usan los formularios, y soportar  la autenticación de usuario.  
+Incluso aunque es un ejemplo muy extenso, se llama BibliotecaLocal por una razón — esperamos  mostrar el mínimo de información que te ayude a ponerte en marcha con Django rápidamente. Como  resultado almacenaremos información sobre libros, copias de libros, autores y otras información  clave. Sin embargo, no almacenaremos información sobre otros elementos que una biblioteca 
+podría almacenar, ni proporcionaremos la infraestructura necesaría para mantener multiples sitios de  bibliotecas u otras características de una "gran biblioteca".  
+Creación del esqueleto del sitio web  
+El proceso es sencillo: 
+1. Usar la herramienta django-admin para crear la carpeta del proyecto, los ficheros de plantillas  básicos y el script de gestión del proyecto (manage.py).  
+2. Usar manage.py para crear una o más aplicaciones.  
+3. Registrar las nuevas aplicaciones para incluirlas en el proyecto.  
+4. Conectar el mapeador url de cada aplicación.  
+Para el sitio web de la BibliotecaLocal la carpeta del sitio y la carpeta de su proyecto se  llamarán locallibrary, y tendremos sólo una aplicación llamada catalog. El nivel más alto de la  estructura de carpetas quedará por tanto como sigue:  
+locallibrary/ # Carpeta del sitio web 
+ manage.py # Script para ejecutar las herramientas de Django   para este proyecto (creadas usando django-admin)   locallibrary/ # Carpeta del Sitio web/Proyecto (creada usando django-   admin)  
+ catalog/ # Carpeta de la Aplicación (creada usando manage.py)  
+Las siguientes secciones abordan los pasos del proceso en detalle, y muestran cómo puedes  comprobar los cambios. Al final de cada artículo trataremos alguna de los otros ajustes aplicables al  sitio entero que deberías también efectuar en esta etapa. 
+Creación del proyecto  
+En primer lugar abre una ventana de comandos/terminal, navega hasta donde quieres almacenar tus  apps Django (hazlo en algún lugar que sea fácil de encontrar, como dentro de la carpeta de  tus documentos), y crea una carpeta para tu nuevo sitio web (en este caso : locallibrary). Entra en el  directorio a continuación usando el comando cd:  
+mkdir locallibrary  
+cd locallibrary  
+Crear el nuevo proyecto usando el comando django-admin startproject como se muestra, y  navega luego dentro de la carpeta.  
+django-admin startproject locallibrary . 
+Si no funciona hacer :  
+Pyhton –m django startproject locallibrary cd locallibrary 
+La herramienta django-admin crea una estructura de carpetas/ficheros como se muestra abajo: 
+locallibrary/  
+ manage.py  
+ locallibrary/  
+ settings.py  
+ urls.py  
+ wsgi.py  
+La subcarpeta del proyecto locallibrary es el punto de entrada al sitio web:  
+ settings.py contiene todos los ajustes del sitio. Es donde registramos todas las aplicaciones  que creamos, la localización de nuestros ficheros estáticos, los detalles de configuración de la  base de datos, etc.  
+ urls.py define los mapeos url-vistas. A pesar de que éste podría contener todo el código del  mapeo url, es más común delegar algo del mapeo a las propias aplicaciones, como verás  más tarde.  
+ wsgi.py se usa para ayudar a la aplicación Django a comunicarse con el servidor web.  Puedes tratarlo como código base que puedes utilizar de plantilla.  
+El script manage.py se usa para crear aplicaciones, trabajar con bases de datos y empezar el  desarrollo del servidor web.  
+Creación de la aplicación catalog  
+A continuación, ejecuta el siguiente comando para crear la aplicación catalog que vivirá dentro de  nuestro proyecto locallibrary (éste debe ejecutarse en la misma carpeta que el manage.py de tu  proyecto):  
+django-admin startapp catalog  
+Si no funciona hacer :  
+Python –m django startapp catalog 
+La herramienta crea una nueva carpeta y la rellena con ficheros para las diferentes partes de la  aplicación (mostradas en negrilla abajo). La mayoría de los ficheros se nombran de acuerdo a su  propósito, para que sea má útil (ej. las vistas se deberán guardar en views.py, los Modelos  en models.py, las pruebas en tests.py, la configuración del sitio de administración en admin.py, el  registro de aplicaciones en apps.py) y contienen algo de código base mínimo para trabajar con los  objetos asociados.  
+Además ahora tenemos:  
+ Una carpeta migrations que se utiliza para guardar las "migraciones"— ficheros que te  permiten actualizar tus bases de datos a medida que modificas tus modelos.  
+ __init__.py — Un fichero vacío creado aquí para que Django/Python reconozca la carpeta  como un Paquete Python y te permita usar sus objetos dentro de otras partes del proyecto.  
+El directorio actualizado del proyecto debería tener ahora el aspecto siguiente: 
+locallibrary/ 
+ manage.py  
+ locallibrary/  
+ catalog/  
+ admin.py  
+ apps.py  
+ models.py  
+ tests.py  
+ views.py  
+ __init__.py  
+ migrations/
+	  
+
+	
+
+
+
+Registro de la aplicación catalog  
+Ahora que se ha creado la aplicación tenemos que registrarla en el proyecto de manera que  sea incluida cuando cualquiera de las herramientas se ejecute (por ejemplo, para añadir  modelos a la base de datos). Las aplicaciones se registran añadiéndolas a la lista  de INSTALLED_APPS en los ajustes del proyecto.  
+Abre el fichero de ajustes del proyecto locallibrary/locallibrary/settings.py y encuentra la  definición de la lista INSTALLED_APPS. Añade a continuación una nueva linea al final de la  lista, como se muestra en negrilla abajo.  
+INSTALLED_APPS = [  
+ 'django.contrib.admin',  
+ 'django.contrib.auth',  
+ 'django.contrib.contenttypes',  
+ 'django.contrib.sessions',  
+ 'django.contrib.messages',  
+ 'django.contrib.staticfiles',  
+ 'catalog.apps.CatalogConfig',  
+]  
+La nueva linea especifica el objeto de configuración de la aplicación (CatalogConfig) que se generó  para tí en /locallibrary/catalog/apps.py cuando creaste la aplicación.  
+Especificación de la base de datos  
+Éste es también el punto donde normalmente especificarías la base de datos a utilizar en el  proyecto — tiene sentido usar la misma base datos para desarrollo y producción donde sea  posible, para evitar diferencias menores en el comportamiento. Puedes encontrar  información sobre las diferentes opciones de bases de datos en Databases (Django docs).  
+Nosotros usaremos la base de datos SQLite para este ejemplo, porque no esperamos que  se requiera un montón de accesos concurrentes en una base de datos de demostración, y  también ¡porque no requiere trabajo adicional para ponerla en marcha! Puedes ver cómo  está configurada en settings.py (más información también se incluye abajo):  
+DATABASES = {  
+ 'default': {  
+ 'ENGINE': 'django.db.backends.sqlite3',  
+ 'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),  
+ }  
+} 
+Otros ajustes del proyecto  
+El fichero settings.py se usa para configurar muchos otros ajustes, pero en este punto  probablemente sólo querrás cambiar la TIME_ZONE — ésta debería ser igual a una cadena  de la Lista de base de datos tz de time zones (la columna TZ column de la tabla contiene los  valores que quieres). Cambia tu TIME_ZONE al valor de entre estas cadenas que sea  apropiado para tu zona de tiempo, por ejemplo:  
+TIME_ZONE = 'Europe/Madrid'(America/Argentina/Buenos_Aires)  
+Hay otros dos otros ajustes que no cambiarás ahora, pero de los que deberías ser consciente:  
+ SECRET_KEY. Ésta es una clave secreta que se usa como parte de la estrategia de  seguridad del sitio web de Django. Si no vas a proteger este código durante el desarrollo,  necesitarás usar un código diferente (quizás leyendo de una variable de entorno o un fichero)  cuando lo pongas en producción.  
+ DEBUG. Ésto habilita que los registros (logs) de depuración se muestren en caso de error, en  vez de las respuestas con los códigos de estado HTTP. Éste debería ajustarse a false en  producción, ya que la información de depuración es útil a los atacantes.  
+Conectar el mapeador URL  
+El sitio web se crea con un fichero mapeador de URLs (urls.py) en la carpeta del proyecto. Aunque  puedes usar este fichero para gestionar todos tus mapeos URL, es más usual deferir los mapeos a  su aplicación asociada.  
+Abre locallibrary/locallibrary/urls.py y fíjate en el texto educativo que explica algunas formas de  usar el mapeador URL.  
+Los mapeos URL se gestionan a través de la variable urlpatterns, que es una lista Python de  funciones path(). Cada función path() o asocia un patrón URL a una vista específica, que se  presentará cuando el patrón se empareja o con otra lista de código de comprobación de patrones  URL (en este segundo caso, los patrones se convierten en la "URL base" de patrones definidos en el  módulo destino). La lista urlpatterns define inicialmente una función que mapea todos los URLs con  el patrón admin/ al módulo admin.site.urls , que contiene las definiciones de mapeos URL propios de  la aplicación de Administración.  
+Nota: La ruta en path() es una cadena que define un patrón URL para emparejar. Esta cadena  podría incluir una variable nombrada (entre paréntesis angulares), ej. 'catalog/<id>/'. Este  patrón emparejará con una URL como /catalog/any_chars/ y pasará a la  vista any_chars como cadena asociada al parámetro de nombre id). Trataremos de los  métodos de caminos y rutas de patrones más adelante en los últimos temas. 
+Añade las lineas de abajo al final del fichero para añadir un nuevo elemento a la  lista urlpatterns. Este nuevo elemento incluye un path() que redirige las peticiones con el  patrón catalog/ al módulocatalog.urls (el fichero con el URL relativo /catalog/urls.py).  
+# Use include() to add paths from the catalog application  from django.urls import include  
+urlpatterns += [  
+ path('catalog/', include('catalog.urls')),  
+]  
+Ahora redirijamos la URL raíz de nuestro sitio (ej. 127.0.0.1:8000) al URL 127.0.0.1:8000/catalog/;  esta es la única app que usaremos en este proyecto, así que es lo que deberíamos hacer. Para  hacer esto, usaremos una función especial (RedirectView), que toma como su primer argumento  la nueva URL relativa a redirigir a (/catalog/) cuando el patrón URL especificado en la  función path() se empareja (la URL raíz, en este caso).  
+Añade las siguientes líneas, otra vez al final del fichero:  
+#Add URL maps to redirect the base URL to our application  from django.views.generic import RedirectView  
+urlpatterns += [  
+ path('', RedirectView.as_view(url='/catalog/', permanent=True)),  ]  
+Deja el primer parámetro de la función path vacío, para implicar '/'. Si escribes el primer parámetro  como '/' Django te dará la siguiente advertencia cuando arranque el servidor de desarrollo:  
+La comprobación del sistema encontró algunos problemas: 
+WARNINGS:  
+?: (urls.W002) Tu patrón URL '/' tiene una ruta que empieza con una  '/'.  
+Quita esta barra invertida ya que es inncesaria.  
+Si este patrón figura como destino en un include(), asegúrate que el  patrón include() tiene un '/' final. 
+Django no sirve ficheros estáticos como CSS, JavaScript e imágenes por defecto, pero puede ser útil  para el servidor web de desarrollo hacerlo así mientras creas tu sitio. Como adición final a este  mapeador URL, puedes habilitar el servicio de ficheros estáticos durante el desarrollo añadiendo las  líneas siguientes.  
+Añade ahora el siguiente bloque final al final del fichero:  
+# Use static() to add url mapping to serve static files during  development (only)  
+from django.conf import settings  
+from django.conf.urls.static import static  
+urlpatterns += static(settings.STATIC_URL,  
+document_root=settings.STATIC_ROOT) 
+Como paso final, crea un fichero dentro de tu carpeta catalog llamado urls.py, y añade el siguiente  texto para definir la urlpatterns importada (vacía). Éste es donde añadimos nuestros patrones a  medida que construimos la aplicación.  
+from django.conf.urls import url  
+from . import views  
+urlpatterns = [  
+]  
+Prueba del framework del sitio web  
+En este punto tenemos un proyecto de esqueleto completo. El sitio web no hace realmente nada  todavía, pero merece la pena ejecutarlo para estar seguros de que ninguno de nuestros cambios no  han roto nada.  
+Antes de hacerlo, deberíamos primero ejecutar una migración de la base de datos. Ésto actualiza  nuestra base de datos para incluir todos los modelos de nuestras aplicaciones instaladas (y eliminar  algunas advertencias de construcción).  
+Ejecución de migraciones de la base de datos  
+Django usa un Object-Relational-Mapper (ORM) para mapear las definiciones de Modelos en  el código Django con la estructura de datos utilizada por la base de datos subyacente. A  medida que cambiamos nuestras definiciones de modelos, Django sigue la pista a los  cambios y puede crear scripts de migración de la base de datos  
+(en /locallibrary/catalog/migrations/) para migrar automáticamente la estructura de datos  subyacente en el base de datos para igualarse al modelo.  
+Cuando creamos el sitio web de Django añadimos automáticamente unos cuantos modelos  para que ser usados por la sección de administración del sitio (al que echaremos un vistazo  más tarde). Ejecuta los siguientes comandos para definir tablas para esos modelos de la  base (asegúrate que estás en el directorio que contiene manage.py):  
+python manage.py makemigrations  
+python manage.py mígrate  
+Importante: Necesitarás ejecutar los comandos de arriba cada vez que cambien tus modelos  de una manera que afecte a la estructura de datos y necesite ser guardada (incluyendo tanto  la adicción como la eliminación de modelos enteros o campos individuales). 
+El comando makemigrations crea (pero no aplica) las migraciones para todas las aplicaciones  instaladas en tu proyecto (también puedes especificar el nombre de una aplicación para ejecutar una  migración para un sólo proyecto). Ésto te da la opoortunidad de comprobar el código para estas  migraciones antes de que se apliquen — cuando seas un experto en Django ¡podrás elegir  modificarlos ligeramente!  
+El comando migrate aplica realmente las migraciones a tu base de datos (Django lleva la cuenta de  cuáles han sido añadidas a la base de datos actual).  
+Nota: Mira en Migrations (Django docs) para obtener información adicional sobre los  comandos de migración menos usados.  
+Arrancando el sitio web  
+Durante el desarrollo puedes probar el sitio web usando para servirlo el servidor de desarrollo web, y  visualizádolo en tu explorador web local.  
+Nota: el servidor web de desarrollo no es robusto y sin suficientes prestaciones para su uso  en producción, pero es una manera muy fácil de tener levantado y funcionando tu sitio web  Django durante el desarrollo para hacerle una prueba rápida y conveniente. Por defecto  servirá el sitio a tu computadora local (http://127.0.0.1:8000/), pero puedes también  especificar que se sirva a otras computdoras en tu red. Para más información ver django admin y manage.py: runserver (Django docs).  
+Ejecuta el servidor web de desarrollo llamando al comando runserver (en el mismo directorio  donde está manage.py):  
+python manage.py runserver 
+Una vez que el servidor está funcionando puedes ver el sitio navegando a http://127.0.0.1:8000/ en tu  explorador local. Deberías ver una página de error del sitio que tiene el siguiente aspecto:
+  
+
+¡No te preocupes! Esta página de error es lo esperado porque no tenemos ninguna página/url  definidas en el módulo catalogs.urls (que es al que nos redirigimos cuando obtenemos la URL a la  raíz del sitio).  
+Nota: La página superior demuestra una gran característica de Django— El registro de  depuración automático. Cada vez que una página no pueda ser encontrada, o el código  provoque un error cualquiera, se mostrará una pantalla de error con información útil. En este  caso vemos que la URL que hemos suministrado no empareja con ninguno de nuestros  patrones de URL (como los listados). El resgistro de depuración puede desconectarse durante  la producción (cuando colocamos el sitio en vivo en la Web), en cuyo caso se servirá una  página menos informativa pero más amigable.  
+¡En este punto ya sabemos que Django está funcionando!  
+Nota: Deberías volver a ejecutar las migraciones y volver a probar el sitio cada vez que hagas  cambios significativos. ¡No lleva tanto tiempo!  
+Desafíate a tí mismo  
+El directorio catalog/ contiene ficheros para las vistas, modelos y otras partes de la aplicación. Abre  estos ficheros e inspecciona el código base.  
+Como has visto arriba, se ha añadido ya un mapeo de URLs para el sitio de administración en el  fichero del proyecto urls.py. Navega al área de adminsitración en tu explorador y mira qué sucede  (puedes inferir el URL correcto de los mapeos de arriba). 
+Sumario  
+ahora ya has creado un proyecto de esqueleto completo de sitio web, con el que puedes continuar  rellenando con urls, modelos, vistas y plantillas.  
+Ahora que el esqueleto del sitio web de la BibliotecaLocal está completo y funcionando, es hora de  empezar a escribir el código que hace que este sitio haga lo que se supone que debe hacer.  
+Uso de modelos  
+Las aplicaciones web de Django acceden y administran los datos a través de objetos de Python a los  que se hace referencia como modelos. Los modelos definen la estructura de los datos almacenados,  incluidos los tipos de campo y los atributos de cada campo, como su tamaño máximo, valores  predeterminados, lista de selección de opciones, texto de ayuda para la documentación, texto de  etiqueta para formularios, etc. La definición del modelo es independiente de la base de datos  subyacente. puede elegir una de entre varias como parte de la configuración de su proyecto. Una vez  que haya elegido la base de datos que desea usar, no necesita hablar directamente con ella.  Simplemente escriba la estructura de su modelo y algo de código, y Django se encargará de todo el  trabajo sucio, al comunicarse con la base de datos por usted. 
+Diseñando los modelos de LocalLibrary  
+Antes de dar el salto y comenzar a codificar los modelos, vale la pena tomarse unos minutos para  pensar qué datos necesitamos almacenar y cuáles serán las relaciones entre los diferentes objetos.  
+Sabemos que tenemos que almacenar información sobre libros (título, resumen, autor, idioma  escrito, categoría, ISBN) y que podríamos tener varias copias disponibles (con id único global, estado  de disponibilidad, etc.). Es posible que necesitemos almacenar más información sobre el autor que  solo su nombre, y puede haber varios autores con el mismo nombre o nombres similares. Queremos  poder ordenar la información según el título del libro, el autor, el idioma escrito y la categoría. 
+Al diseñar sus modelos, tiene sentido tener modelos separados para cada "objeto" (grupo de  información relacionada). En este caso, los objetos obvios son libros, instancias de libros y autores.  
+También es posible que desee utilizar modelos para representar las opciones de la lista de selección  (por ejemplo, como una lista desplegable de opciones), en lugar de codificar las opciones en el sitio  web en sí; esto se recomienda cuando no se conocen de antemano todas las opciones posibles o  éstas están sujetas a cambios. Los candidatos obvios para las modelos, en este caso, incluyen el  género del libro (por ejemplo, ciencia ficción, poesía francesa, etc.) y el idioma (inglés, francés,  japonés).  
+Una vez que hayamos decidido cuáles serán nuestros modelos y sus campos, debemos pensar en la  relación que existe entre ellos. Django le permite definir relaciones de uno a uno (OneToOneField),  de uno a muchos (ForeignKey) y de muchos a muchos (ManyToManyField).  
+Con esto en mente, el diagrama de asociación UML a continuación muestra los modelos que  definiremos en este caso (como recuadros). Como se mencionó anteriormente, hemos creado  modelos para el libro (los detalles genéricos del libro), instancia del libro (estado de copias físicas  específicas del libro disponible en el sistema) y autor. También hemos decidido tener un modelo para  el género, para que los valores se puedan crear/seleccionar a través de la interfaz admin. Hemos  decidido no tener un modelo para el BookInstance:status, en su lugar, hemos especificado  directamente, en el código, los valores (LOAN_STATUS) porque no esperamos que cambien. Dentro  de cada uno de los cuadros, puede ver el nombre del modelo, los nombres y tipos de campo, y  también los métodos y sus tipos de devolución.  
+El diagrama también muestra las relaciones entre los modelos, incluida su cardinalidad. La  cardinalidad expresa la cantidad de instancias (máximo y mínimo) de cada modelo que pueden estar  presentes en la relación. Por ejemplo, la línea de conexión entre los cuadros muestra  que Book y Genre están relacionados. Los números cercanos al modelo Book muestran que un libro  debe tener uno o más Genres (tantos como desee), mientras que los números al otro lado de la línea  al lado de Genre muestran que puede tener cero o más libros asociados. 
+  
+  
+  
+Cartilla del Modelo  
+define un modelo y algunos de los campos más 
+Esta sección provee una vista resumida de cómo se  
+Esta sección provee una vista resumida de cómo se define un modelo y algunos de los campos más importantes y argumentos de campo. 
+importantes y argumentos de campo. 
+Definición de modelo  
+de la aplicación. Son  
+Los modelos están definidos, normalmente, en el archivo 
+Los modelos están definidos, normalmente, en el archivo models.py de la aplicación. Son  ncluir campos, métodos y 
+implementados como subclases de 
+ django.db.models.Model, y pueden incluir campos, métodos y 
+metadata. El fragmento de código más abajo muestra un modelo "típico", llamadometadata. El fragmento de código más abajo muestra un modelo "típico", llamado
+from django.db import models class MyModelName(models.Model): 
+class MyModelName(models.Model):  """  
+MyModelName: 
+Una clase típica definiendo un modelo, derivado desde la clase Model.  Una clase típica definiendo un modelo, derivado desde la clase M
+Una clase típica definiendo un modelo, derivado desde la clase M """  
+ # Campos  
+my_field_name = models.CharField(max_length=20, help_text="Enter field  my_field_name = models.CharField(max_length=20, help_text="Enter field 
+my_field_name = models.CharField(max_length=20, help_text="Enter field documentation")  
+ ...  
+ # Metadata  
+ class Meta:  
+ ordering = ["-my_field_name"] my_field_name"] 
+ # Métodos  
+ def get_absolute_url(self): 
+def get_absolute_url(self):  """  
+ Devuelve la url para acceder a una instancia particular de MyModelName.   """  
+ return reverse('model-detail-view', args=[str(self.id)])  
+ def __str__(self):  
+ """  
+ Cadena para representar el objeto MyModelName (en el sitio de Admin, etc.)   """  
+ return self.field_name  
+En las secciones de abajo exploraremos cada una de las características interiores de un modelo en  detalle:  
+Campos  
+Un modelo puede tener un número arbitrario de campos, de cualquier tipo. Cada uno representa una  columna de datos que queremos guardar en nuestras tablas de la base de datos. Cada registro de la  base de datos (fila) consistirá en uno de cada posible valor del campo. Echemos un vistazo al  ejemplo visto arriba:  
+my_field_name = models.CharField(max_length=20, help_text="Enter field  documentation")  
+Nuestro ejemplo de arriba tiene un único campo llamado my_field_name, de tipo models.CharField —  lo que significa que este campo contendrá una cadena de caracteres alfanuméricos. Los tipos de  campo son asignados usando clases específicas, que determinan el tipo de registro que se usa para  guardar el dato en la base, junto con un criterio de evaluación que se usará cuando se reciban los  valores de un formulario HTML (es decir, qué constituye un valor válido). Los tipos de campo pueden  también tomar argumentos que especifican además cómo se guarda o cómo se puede usar. En este  caso le damos a nuestro campo dos argumentos:  
+ max_length=20 — Establece que la longitud máxima del valor de este campo es 20 caracteres.   help_text="Enter field documentation" — proporciona una etiqueta de texto para  mostrar que ayuda a los usuarios a saber qué valor proporcionar cuando un usuario ha de introducirlo  via un formulario HTML.  
+El nombre del campo se usa para referirnos a él en consultas (queries) y plantillas (templates). Los  campos también tienen una etiqueta, que puede ser especificada como argumento (verbose_name) o  inferida automáticamente, a partir del nombre de variable que identifica al campo, capitalizando la  primera letra y reemplazando los guiones bajos por espacios (por ejemplo my_field_name tendría la  etiqueta por defecto de My field name). El orden en que los campos son declarados afectará su  orden por defecto si un modelo es renderizado en un formulario (ej. en el sitio de Administración),  aunque este comportamiento se puede anular.  
+ARGUMENTOS COMUNES DE LOS CAMPOS  
+Los siguientes argumentos son comunes a la mayoría de los tipos de campo y pueden usarse al  declararlos:  
+ help_text: Proporciona una etiqueta de texto para formularios HTML (ej. en el sitio de Administración),  tal como se describe arriba.  
+ verbose_name: Nombre de fácil lectura que se usa en etiquetas para el campo. Si no se especifica,  Django inferirá el valor por defecto del verbose name a partir del nombre del campo. 
+ default: Valor por defecto para el campo. Puede ser un valor o un callable object (objeto que puede  ser llamado como una función), en cuyo caso el objeto será llamado cada vez que se cree un nuevo  registro.  
+ null: Si es True, Django guardará valores en blanco o vacíos como NULL en la base de datos para  campos donde sea apropiado (un CharField guardará una cadena vacía en su lugar). Por defecto  es False.  
+ blank: Si es True, se permite que el campo quede en blanco en tus formularios. El valor por defecto  es False, lo que significa que la validación de formularios de Django te forzará a introducir un valor.  Con frecuencia se usa con null=True, porque si vas a permitir valores en blanco, también querrás  que la base de datos sea capaz de representarlos de forma apropiada.  
+ choices: Un grupo de valores de selección para este campo. Si se proporciona, el  widget correspondiente por defecto del formulario será una caja de selección con estos valores de  selección en vez del campo de texto estándar.  
+ primary_key: Si es True, establece el campo actual como clave primaria para el modelo (Una clave  primaria es una columna especial de la base de datos, diseñada para identificar de forma única todos  los diferentes registros de una tabla). Si no se especifica ningún campo como clave primaria, Django  añadirá automáticamente un campo para este propósito.  
+Hay muchas otras opciones — puedes ver la lista completa de opciones aquí.  TIPOS COMUNES DE CAMPOS  
+La lista siguiente describe algunos de los tipos de campo más comunmente usados.  
+ CharField se usa para definir cadenas de longitud corta a media. Debes especificar  la max_length (longitud máxima) de los datos que se guardarán.  
+ TextField se usa para cadenas de longitud grande o arbitraria. Puedes especificar  una max_length para el campo, pero sólo se usa cuando el campo se muestra en formularios (no se  fuerza al nivel de la base de datos).  
+ IntegerField es un campo para almacenar valores de números enteros y para validar los valores  introducidos como enteros en los formularios.  
+ DateField y DateTimeField se usan para guardar/representar fechas e información fecha/hora (como  en los objetos Python datetime.date y datetime.datetime, respectivamente). Estos campos  pueden adicionalmente declarar los parámetros (mutuamente excluyentes) auto_now=True (para  establecer el campo a la fecha actual cada vez que se guarda el modelo), auto_now_add (para  establecer sólo la fecha cuando se crea el modelo por primera vez), y default (para establecer una  fecha por defecto que puede ser sobreescrita por el usuario).  
+ EmailField se usa para validar direcciones de correo electrónico.  
+ FileField e ImageField se usan para subir ficheros e imágenes respectivamente (el ImageField añade  simplemente una validación adicional de que el fichero subido es una imagen). Éstos tienen  parámetros para definir cómo y donde se guardan los ficheros subidos.  
+ AutoField es un tipo especial de IntegerField que se incrementa automáticamente. Cuando no  especificas una clave primaria para tu modelo, se añade -automáticamente- una de éste tipo.   ForeignKey se usa para especificar una relación uno a muchos con otro modelo de la base de datos (ej.  un coche tiene un fabricante, pero un fabricante puede hacer muchos coches). El lado "uno" de la  relación es el modelo que contiene la clave.  
+ ManyToManyField se usa para especificar una relación muchos a muchos (ej. un libro puede tener  varios géneros, y cada género puede contener varios libros). En nuestra aplicación de la biblioteca  usaremos ésta de forma muy similar a ForeignKeys, pero pueden usarse de formas más complicadas  para describir las relaciones entre grupos. Éstas tienen el parámetro on_delete para definir que 
+ocurre cuando un registro asociado se borra (ej. un valor de models.SET_NULL establecería  simplemente el valor a NULL).  
+Hay muchos otros tipos de campos, incluyendo campos para diferentes tipos de números (enteros  grandes, enteros pequeños, en coma flotante), boleanos, URLs, slugs, identificadores únicos, y otra  información relacionada con el tiempo (duración, hora, etc..). Puedes ver la lista completa aquí.  
+Metadatos  
+Puedes declarar metadatos a nivel de modelo para tu Modelo declarando class Meta, tal como se  muestra.  
+class Meta:  
+ ordering = ["-my_field_name"]  
+ ...  
+Una de las características más útiles de estos metadatos es controlar el orden por defecto de los  registros que se devuelven cuando se consulta el tipo de modelo. Se hace especificando el orden de  comprobación en una lista de nombres de campo en el atributo ordering, como se muestra arriba. La  ordenación dependerá del tipo de campo (los campos de caracteres de ordenan alfabéticamente,  mientras que los campos de fechas están clasificados por orden cronológico). Como se muestra  arriba, se puede invertir el orden de clasificación añadiendo el símbolo (-) como prefijo del nombre  del campo.  
+Así como ejemplo, si elegimos clasificar los libros de esta forma por defecto:  ordering = ["title", "-pubdate"]  
+los libros serán clasificados alfabéticamente por título, de la A al a Z, y luego por fecha de publicación  dentro de cada título, desde el más reciente al más antiguo.  
+Otro atributo común es verbose_name, un nombre descriptivo para la clase en forma singular y  plural:  
+verbose_name = "BetterName"  
+Otros atributos útiles te permiten crear y aplicar nuevos "permisos de acceso" para el modelo (los  permisos por defecto se aplican automáticamente), te permiten la ordenación basado en otro campo,  o declarar que la clase es "abstracta" (una clase base para la que no vas a crear registros, y que en  cambio se derivará para crear otros modelos).  
+Muchas de las otras opciones de metadatos controlan qué base datos debe usarse para el modelo y  cómo se guardan los datos (éstas son realmente útiles si necesitas mapear un modelo a una base  datos existente).  
+La lista completa de opciones de metadatos está disponible aquí: Opciones de metadatos de  Modelos (Django docs). 
+Metodos  
+Un modelo puede tener también métodos  
+Minimamente, en cada modelo deberías definir el método estándar de las clases de  Python __str__() para devolver una cadena de texto legible por humanos para cada objeto. Esta  cadena se usa para representar registros individuales en el sitio de administración (y en cualquier  otro lugar donde necesites referirte a una instancia del modelo). Con frecuencia éste devolverá un  título o nombre de campo del modelo.  
+def __str__(self):  
+ return self.field_name  
+Otro método común a incluir en los modelos de Django es get_absolute_url(), que devuelve un  URL para presentar registros individuales del modelo en el sitio web (si defines este método, Django  añadirá automáticamente un botón "Ver en el sitio" en la ventana de edición del registro del modelo  en el sitio de Administración). Un patrón típico para get_absolute_url() se muestra abajo.  
+def get_absolute_url(self):  
+ """  
+ Devuelve la url para acceder a una instancia particular del modelo.   """  
+ return reverse('model-detail-view', args=[str(self.id)])  
+Nota: Asumiendo que usarás URLs tipo /myapplication/mymodelname/2 para presentar registros  individuales para tu modelo (donde "2" es el id de un registro en particular), necesitarás crear un  mapeador URL para pasar la respuesta e id a la "vista detallada del modelo (model detail view)" (que  hará el trabajo requerido para presentar el registro). La función reverse() de arriba es capaz de  "invertir" tu mapeador url (llamado 'model-detail-view' en el caso de arriba) para crear una URL del  formato correcto.  
+Por supuesto para hacer este trabajo ¡tienes aún que escribir el mapeo URL, la vista y la plantilla!  
+Puedes también definir todos los métodos que te apetezca y llamarlos desde tu código o plantillas  (siempre y cuando no reciban ningún parámetro). 
+Gestión de Modelos  
+Una vez que has definido tus clases de modelos puedes usarlas para crear, actualizar o borrar  registros, y ejecutar consultas para obtener todos los registros o subconjuntos particulares de  registros. Te mostraremos cómo hacer eso en el tutorial cuando definamos nuestras vistas, pero aquí  va un breve resumen.  
+Creación y modificación de registros  
+Para crear un registro puedes definir una instancia del modelo y llamar a save().  
+# Creación de un nuevo registro usando el constructor del modelo.  a_record = MyModelName(my_field_name="Instancia #1")  
+# Guardar el objeto en la base de datos.  
+a_record.save()  
+Nota: Si no has declarado ningún campo como primary_key, al nuevo registro se le proporcionará  una automáticamente, con el nombre de campo id. Puedes consultar este campo después de  guardar el registro anterior y debería tener un valor de 1.  
+Puedes acceder a los campos de este nuevo registro usando la sintaxis de puntos y cambiar los  valores. Tienes que llamar a save() para almacenar los valores modificados en la base de datos.  
+# Accesso a los valores de los campos del modelo usando atributos  Python.  
+print(a_record.id) # Debería devolver 1 para el primer registro.  print(a_record.my_field_name) # Debería imprimir 'Instancia #1'  
+# Cambio de un registro modificando los campos llamando a save() a  continuación.  
+a_record.my_field_name="Nuevo Nombre de Instancia"  
+a_record.save()  
+Búsqueda de registros  
+Puedes buscar registros que coincidan con un cierto criterio usando el atributo objects del  modelo (proporcionado por la clase base).  
+Nota: Explicar cómo buscar registros usando un modelo y nombres de campo "abstractos"  puede resultar un poco confuso. En la exposición de abajo nos referiremos a un  modelo Book con campos title y genre, donde genre (género) es también un modelo con un  solo campo name.  
+Podemos obtener todos los registros de un modelo como QuerySet, usando objects.all().  El QuerySet es un objeto iterable, significando que contiene un número de objetos por los que  podemos iterar/hacer bucle.  
+all_books = Book.objects.all() 
+El método de Django filter() nos permite filtrar el QuerySet devuelto para que coincida un campo  de texto o numérico con un criterio particular. Por ejemplo, para filtrar libros que contengan la  palabra "wild" en el título y luego contarlos, podemos hacer lo siguiente:  
+wild_books = Book.objects.filter(title__contains='wild')  number_wild_books =  
+Book.objects.filter(title__contains='wild').count()  
+Los campos a buscar y el tipo de coincidencia son definidos en el nombre del parámetro de filtro,  usando el formato: field_name__match_type (ten en cuenta el doble guión  
+bajo entre title y contains anterior). En el ejemplo anterior estamos filtrando title por un valor sensible  a mayúsculas y minúsculas. Puedes hacer otros muchos tipos de coincidencias: icontains (no  sensible a mayúsculas ni minúsculas), iexact (coincidencia exacta no sensible a mayúsculas ni  minúsculas), exact (coincidencia exacta sensible a mayúsculas y minúsculas) e in, gt (mayor  que), startswith, etc. Puede ver la lista completa aquí.  
+En algunos casos, necesitarás filtrar por un campo que define una relación uno-a-muchos con otro  modelo (por ejemplo, una ForeignKey). En estos casos puedes "referenciar" a campos dentro del  modelo relacionado con un doble guión bajo adicional. Así, por ejemplo, para filtrar los libros de un  género específico tienes que referenciar el name a través del campo genre como se muestra más  abajo:  
+books_containing_genre =  
+Book.objects.filter(genre__name__icontains='fiction') # Will match  on: Fiction, Science fiction, non-fiction etc.  
+Nota: Puedes usar guiones bajos (__) para navegar por tantos niveles de relaciones  (ForeignKey/ManyToManyField) como quieras. Por ejemplo, un Book que tuviera diferentes "types",  definidos usando una relación adicional "cover", podría tener un nombre de  
+parámetro: type__cover__name__exact='hard'.  
+Puedes hacer muchas más cosas con las consultas, incluyendo búsquedas hacia atrás de modelos  relacionados, filtros encadenados, devolver un conjunto de valores más pequeño, etc. Para más  información, puedes consultar Elaborar consultas (Django Docs). 
+Definiendo los Modelos de LocalLybrary  
+En esta sección comenzaremos a definir los modelos para nuestra biblioteca. Abre models.py (en  /locallibrary/catalog/). El código de más arriba importa el módulo models que contiene la  clase models.Model, que servirá de base para nuestros modelos:  
+from django.db import models  
+# Create your models here.  
+Modelo 'Genre'  
+Copia el código del modelo Genre que se muestra abajo y pégalo al final de tu archivo models.py.  Este modelo nos servirá para almacenar información relativa a la categoría del libro (por ejemplo, si  es ficción o no, si es un romancero o es un libro de historia, etc.) Como se dijo más arriba, preferimos  modelar el género (Genre) como una entidad, en vez de utilizar un campo de texto o una lista de  opciones, porque de esta manera es posible manejar los valores a través de nuestra base de datos,  en vez de fijarlo en el código (hard-coding)  
+class Genre(models.Model):  
+ """  
+ Modelo que representa un género literario (p. ej. ciencia  ficción, poesía, etc.).  
+ """  
+ name = models.CharField(max_length=200, help_text="Ingrese el  nombre del género (p. ej. Ciencia Ficción, Poesía Francesa etc.)")  
+ def __str__(self):  
+ """  
+ Cadena que representa a la instancia particular del modelo  (p. ej. en el sitio de Administración)  
+ """  
+ return self.name  
+El modelo tiene un único campo (name), de tipo CharField, que usaremos para describir el género  literario. Este campo tiene un tamaño máximo (max_length) de 200 caracteres y, además, posee  un help_text. Al final de la clase, hemos declarado el método __str__(), que simplemente devuelve el  nombre de un género definido por un registro en particular. Como no hemos definido un nombre  explicativo (verbose_name) para nuestro campo, éste se establecerá en Name y se mostrará de esa  manera en los formularios.  
+Modelo 'Book'  
+Copia el código del modelo Book que aparece más abajo y pégalo al final de tu archivo. El modelo  Libro representa la información que se tiene sobre un libro, en sentido general, pero no sobre un libro  particular que se encuentre disponible en la biblioteca. Este modelo utiliza campos de  tipo CharField para representar el título (title) y el isbn del libro (nota que el campo isbn especifica su  etiqueta como "ISBN" utilizando el primer parámetro posicional, ya que la etiqueta por defecto  hubiera sido "Isbn"). Además tenemos un campo para la sinopsis (summary), de tipo TextField, ya  que este texto podría ser bastante largo. 
+from django.urls import reverse #Used to generate URLs by reversing  the URL patterns  
+class Book(models.Model):  
+ """  
+ Modelo que representa un libro (pero no un Ejemplar específico).   """  
+ title = models.CharField(max_length=200)  
+ author = models.ForeignKey('Author', on_delete=models.SET_NULL,  null=True)  
+ # ForeignKey, ya que un libro tiene un solo autor, pero el mismo  autor puede haber escrito muchos libros.  
+ # 'Author' es un string, en vez de un objeto, porque la clase  Author aún no ha sido declarada.  
+ summary = models.TextField(max_length=1000, help_text="Ingrese  una breve descripción del libro")  
+ isbn = models.CharField('ISBN',max_length=13, help_text='13  Caracteres <a href="https://www.isbn-international.org/content/what isbn">ISBN number</a>')  
+ genre = models.ManyToManyField(Genre, help_text="Seleccione un  genero para este libro")  
+ # ManyToManyField, porque un género puede contener muchos libros  y un libro puede cubrir varios géneros.  
+ # La clase Genre ya ha sido definida, entonces podemos  especificar el objeto arriba.  
+ def __str__(self):  
+ """  
+ String que representa al objeto Book  
+ """  
+ return self.title  
+ def get_absolute_url(self):  
+ """  
+ Devuelve el URL a una instancia particular de Book   """  
+ return reverse('book-detail', args=[str(self.id)])  
+El género es un campo de tipo ManyToManyField, de manera tal que un mismo libro podrá abarcar  varios géneros y un mismo género podrá abarcar muchos libros. El autor es declarado  como ForeignKey, de modo que cada libro podrá tener un sólo autor, pero un autor podrá tener  muchos libros (en la vida real, un mismo libro puede tener varios autores, pero en nuestra  implementación no). 
+En la declaración de ambos campos, el modelo relacionado se ingresa como primer parámetro  posicional, usando el nombre la clase que lo implementa o, bien, el nombre del modelo como string,  si éste no ha sido implementado en el archivo, antes de la declaración del campo. Otros parámetros  interesantes que podemos observar, en el campo author, son null=True, que permite a la base de  datos almacenar null si el autor no ha sido seleccionado, y on_delete=models.SET_NULL, que  pondrá en null el campo si el registro del autor relacionado es eliminado de la base de datos.  
+El modelo también define __str__(), usando el campo title para representar un registro de la  clase Book. El último método, get_absoulte_url() devuelve un URL que puede ser usado para  acceder al detalle de un registro particular (para que esto funcione, debemos definir un mapeo de  URL que tenga el nombre book-detail y una vista y una plantilla asociadas a él)  
+Modelo 'BookInstance'  
+A continuación, copie el model BookInstance (mostrado a continuación) debajo de los otros  modelos. BookInstance representa una copia específica de un libro que alguien pueda pedir  prestado, en incluye información sobre si la copia esta disponible o sobre cual es la fecha que se  espera sea devuelto, "imprenta" o detalles de versión, y un id único para el libro en la biblioteca.  
+Algunos de los campos y métodos ahora serán familiares. El modelo usa  
+ ForeignKey para identificar el Libro asociado (cada libro puede tener muchas copias, pero una copia  solo puede tener un Book).  
+ CharField para representar la imprenta (publicación específica) del libro.  
+import uuid # Requerida para las instancias de libros únicos  
+class BookInstance(models.Model):  
+ """  
+ Modelo que representa una copia específica de un libro (i.e. que puede ser  prestado por la biblioteca).  
+ """  
+ id = models.UUIDField(primary_key=True, default=uuid.uuid4, help_text="ID  único para este libro particular en toda la biblioteca")  
+ book = models.ForeignKey('Book', on_delete=models.SET_NULL, null=True)   imprint = models.CharField(max_length=200)  
+ due_back = models.DateField(null=True, blank=True)  
+ LOAN_STATUS = (  
+ ('m', 'Maintenance'),  
+ ('o', 'On loan'),  
+ ('a', 'Available'),  
+ ('r', 'Reserved'),  
+ )  
+ status = models.CharField(max_length=1, choices=LOAN_STATUS, blank=True,  default='m', help_text='Disponibilidad del libro')  
+ class Meta:  
+ ordering = ["due_back"]  
+ def __str__(self):  
+ """  
+ String para representar el Objeto del Modelo  
+ """  
+ return '%s (%s)' % (self.id,self.book.title) 
+Adicionalmente hemos declarado algunos tipos nuevos de campos:  
+ UUIDField es usado para establecer el campo id como una primary_key para este modelo.  Este tipo de campo asigna un único valor global para cada instancia ( uno para cada libro que  puedes encontrar en la biblioteca).  
+ DateField es usado para la fecha due_back (en la que se espera que el libro este diponible  despues de ser prestado o estar en mantenimiento). Este valor puede  
+ser blank o null (necesario cuando el libro esta disponible). El patrón metadata (Class Meta)  usa este campo para ordenar registros cuando se retornan en una consulta.  
+ status es un CharField que define una lista de elección/selección. Como puedes ver, hemos  definido una tupla que contiene tuplas de pares clave-valor y los pasamos a los argumentos  de choice. El valor en un par clave/valor es un valor desplegable que el usuario puede  seleccionar, mientras las claves son valores que en realidad son guardados en la opción  seleccionada. Tambien establecemos un valor por defecto de 'm' (maintenance) ya que los  libros inicialmente se crearán como no disponibles antes de que esten almacenados en los  estantes.  
+El patrón __str__() representa el objeto BookInstance usando una combinación de su id único y el  título del Book asociado.  
+Note: Un poco de Python:  
+ El valor retornado por __str__() es una cadena formateada. Dentro de la cadena  usamos %s para declarar "marcadores de posición". Después de la cadena ponemos % y  después una tupla que contiene los valores que serán puestos en los marcadores de  posición. Si solo tienes un marcador de posición entonces puedes omitir la tupla — e.j. 'Mi  valor: %s' % variable.  
+Note que aunque este enfoque es perfectamente válido, sea conciente que ya no es  preferido. Desde Python 3 debes usar en su lugar el método format,  
+ej. '{0} ({1})'.format(self.id,self.book.title). Puedes leer más sobre esto aquí. A partir de Python  3.6 también puedes usar la sintaxis de interpolación de cadena, e.j. f'{self.id} ({self.book.title})'.  
+Modelo 'Author'  
+Copia el modelo Author (mostrado abajo) bajo el código existente en models.py.  
+Todos los campos/métodos ahora deben ser familiares. El modelo define a un autor que tiene un  primer nombre, apellido, fecha de nacimiento, y (opcional) fecha de fallecimiento. Especifica que de  forma predeterminada el __str__() retorna el nombre en el orden apellido, primer nombre. El  método get_absolute_url() invierte el mapeo URL author-detail para obtener el URL para mostrar un  autor individual.  
+class Author(models.Model):  
+ """  
+ Modelo que representa un autor  
+ """  
+ first_name = models.CharField(max_length=100)  
+ last_name = models.CharField(max_length=100)  
+ date_of_birth = models.DateField(null=True, blank=True)  
+ date_of_death = models.DateField('Died', null=True, blank=True)  
+ def get_absolute_url(self):  
+ """  
+ Retorna la url para acceder a una instancia particular de un autor. 
+ """  
+ return reverse('author-detail', args=[str(self.id)])  
+ def __str__(self):  
+ """  
+ String para representar el Objeto Modelo  
+ """  
+ return '%s, %s' % (self.last_name, self.first_name)  
+Reiniciar las migraciones a la base de datos  
+Todos tus modelos han sido creados. Para añadirlos a tu base de datos, vuelve a ejecutar las  migraciones de tu base de datos.  
+python manage.py makemigrations  
+python manage.py migrate  
+Modelo 'Language' - desafío  
+Imagina que un benefactor local dona un número de libros nuevos escritos en otro lenguaje  (digamos, Farsi). El desafío es averiguar como estos pueden ser bien representados en tu  sitio Web, y luego agregarlos a los modelos.  
+Algunas cosas a considerar:  
+ ¿Debe asociarse un "lenguaje" a un Book, BookInstance, o algún otro objeto?   ¿Deberian representarse los diferentes idiomas usando un modelo, un campo de  texto libre o una lista de seleccion codificada?  
+Después que hayas decidido, agrega el campo. Puedes ver que decidimos nostros en  Github aquí.  
+No olvides que después de un cambio en tu modelo, debes volver a hacer las migraciones  para que se apliquen los cambios en tu base de datos.  
+python3 manage.py makemigrations  
+python3 manage.py migrate  
+Resumen  
+En este artículo hemos aprendido como son definidos los modelos, y luego usar esta información  para diseñar e implementar modelos apropiados para el sitio Web LocalLibrary.  
+En este punto nos desviaremos brevemente de la creación del sitio, y miraremos el sitio de  Administración de Django. Este sitio nos permitirá añadir algunos datos a la biblioteca, los cuales  podemos mostrar usando nuestras (aún por crear) vistas y plantillas. 
+Usar Django con MySql  
+REF : https://docs.djangoproject.com/en/4.0/ref/databases/#creating-your-tables 
+Notas MySQL  
+Soporte de versión  
+Django es compatible con MySQL 5.7 y superior.  
+La función de Django inspectdbutiliza la information_schemabase de datos, que contiene datos  detallados sobre todos los esquemas de la base de datos.  
+Django espera que la base de datos admita Unicode (codificación UTF-8) y le delega la tarea de hacer  cumplir las transacciones y la integridad referencial. Es importante tener en cuenta el hecho de que  MySQL no aplica los dos últimos cuando se usa el motor de almacenamiento MyISAM, consulte la  siguiente sección.  
+Motores de almacenamiento  
+MySQL tiene varios motores de almacenamiento . Puede cambiar el motor de almacenamiento  predeterminado en la configuración del servidor.  
+El motor de almacenamiento predeterminado de MySQL es InnoDB . Este motor es totalmente  transaccional y admite referencias de clave externa. Es la opción recomendada. Sin embargo, el contador  de incremento automático de InnoDB se pierde en un reinicio de MySQL porque no recuerda  el AUTO_INCREMENTvalor, sino que lo vuelve a crear como "max(id)+1". Esto puede resultar en una  reutilización inadvertida de AutoField valores.  
+Los principales inconvenientes de MyISAM son que no admite transacciones ni impone restricciones de  clave externa.  
+Controladores API de base de datos MySQL  
+MySQL tiene un par de controladores que implementan la API de base de datos de Python descrita  en PEP 249 :  
+ mysqlclient es un controlador nativo. Es la opción recomendada .  
+ MySQL Connector/Python es un controlador de Python puro de Oracle que no requiere la  biblioteca cliente de MySQL ni ningún módulo de Python fuera de la biblioteca estándar.  
+Estos controladores son seguros para subprocesos y proporcionan agrupación de conexiones.  
+Además de un controlador API de base de datos, Django necesita un adaptador para acceder a los  controladores de base de datos desde su ORM. Django proporciona un adaptador para mysqlclient  mientras que MySQL Connector/Python incluye su propio .  
+cliente mysql  
+Django requiere mysqlclient 1.4.0 o posterior. 
+Conector MySQL/Python  
+MySQL Connector/Python está disponible en la página de descarga . El adaptador Django está disponible  en las versiones 1.1.X y posteriores. Es posible que no sea compatible con las versiones más recientes de  Django.  
+Definiciones de zona horaria  
+Si planea usar el soporte de zona horaria de Django , use mysql_tzinfo_to_sql para cargar tablas de zona  horaria en la base de datos MySQL. Esto debe hacerse solo una vez para su servidor MySQL, no por  base de datos.  
+Creando tu base de datos  
+Puede crear su base de datos utilizando las herramientas de línea de comandos y este SQL:  CREATE DATABASE <dbname> CHARACTER SET utf8;  
+Esto garantiza que todas las tablas y columnas utilicen UTF-8 de forma predeterminada.  Configuración de intercalación  
+La configuración de intercalación de una columna controla el orden en que se ordenan los datos, así  como qué cadenas se comparan como iguales. Puede especificar el db_collation parámetro para  establecer el nombre de intercalación de la columna para CharFieldy TextField.  
+La intercalación también se puede establecer a nivel de toda la base de datos y por tabla. Esto  está documentado a fondo en la documentación de MySQL. En tales casos, debe establecer la  intercalación manipulando directamente la configuración o las tablas de la base de datos. Django no  proporciona una API para cambiarlos.  
+De forma predeterminada, con una base de datos UTF-8, MySQL utilizará  
+la utf8_general_ciintercalación. Esto da como resultado que todas las comparaciones de igualdad de  cadenas se realicen sin distinción entre mayúsculas y minúsculas . Es decir, "Fred"y "freD"se consideran  iguales a nivel de base de datos. Si tiene una restricción única en un campo, sería ilegal intentar insertar  ambos "aa"y "AA"en la misma columna, ya que se comparan como iguales (y, por lo tanto, no únicos)  con la intercalación predeterminada. Si desea comparaciones que distingan entre mayúsculas y  minúsculas en una columna o tabla en particular, cambie la columna o tabla para usar  la utf8_binintercalación.  
+Tenga en cuenta que, de acuerdo con los conjuntos de caracteres Unicode de MySQL , las  comparaciones para la utf8_general_ciintercalación son más rápidas, pero un poco menos correctas, que  las comparaciones para utf8_unicode_ci. Si esto es aceptable para su aplicación, debe  usarlo utf8_general_ciporque es más rápido. Si esto no es aceptable (por ejemplo, si necesita ordenar un  diccionario de alemán), utilícelo utf8_unicode_ci porque es más preciso.  
+Advertencia  
+Los conjuntos de formularios del modelo validan campos únicos distinguiendo entre mayúsculas y  minúsculas. Por lo tanto, cuando se usa una intercalación que no distingue entre mayúsculas y  minúsculas, un conjunto de formularios con valores de campo únicos que difieren solo por mayúsculas y  minúsculas pasará la validación, pero al llamar a save(), IntegrityErrorse generará un correo electrónico.  Cambiado en Django 3.2:  
+Se agregó soporte para establecer una intercalación de base de datos para el campo. 
+Conectando a la base de datos  
+Consulte la documentación de configuración .  
+Los ajustes de conexión se utilizan en este orden:  
+1. OPTIONS.  
+2. NAME, USER, PASSWORD, HOST, PORT 
+3. Archivos de opciones de MySQL.  
+En otras palabras, si establece el nombre de la base de datos en OPTIONS, esto tendrá prioridad  sobre NAME, lo que anularía cualquier cosa en un archivo de opciones de MySQL .  
+Aquí hay una configuración de muestra que usa un archivo de opciones de MySQL:  # settings.py 
+DATABASES = {  
+ 'default': {  
+ 'ENGINE': 'django.db.backends.mysql',  
+ 'OPTIONS': {  
+ 'read_default_file': '/path/to/my.cnf',  
+ },  
+ }  
+}  
+# my.cnf 
+[client]  
+database = NAME  
+user = USER  
+password = PASSWORD  
+default-character-set = utf8  
+Varias otras opciones de conexión de MySQLdb pueden ser útiles, como ssl, init_commandy sql_mode.  Configuración sql_mode 
+Desde MySQL 5.7 en adelante, el valor predeterminado de la sql_modeopción  
+contiene STRICT_TRANS_TABLES. Esa opción convierte las advertencias en errores cuando los datos  se truncan al insertarlos, por lo que Django recomienda encarecidamente activar un modo estricto para  MySQL para evitar la pérdida de datos (ya sea STRICT_TRANS_TABLES o STRICT_ALL_TABLES). 
+Si necesita personalizar el modo SQL, puede configurar la sql_modevariable como otras opciones de  MySQL: ya sea en un archivo de configuración o con la entrada en la parte de configuración de su base  de datos en .'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"OPTIONSDATABASES 
+Nivel de aislamiento  
+Cuando se ejecutan cargas simultáneas, las transacciones de la base de datos de diferentes sesiones  (por ejemplo, subprocesos separados que manejan diferentes solicitudes) pueden interactuar entre  sí. Estas interacciones se ven afectadas por el nivel de aislamiento de transacciones de cada sesión  . Puede establecer el nivel de aislamiento de una conexión con una 'isolation_level'entrada en  la OPTIONSparte de la configuración de su base de datos en DATABASES. Los valores válidos para esta  entrada son los cuatro niveles de aislamiento estándar:  
+ 'read uncommitted' 
+ 'read committed' 
+ 'repeatable read' 
+ 'serializable' 
+o Nonepara usar el nivel de aislamiento configurado del servidor. Sin embargo, Django funciona mejor  con lectura confirmada y por defecto en lugar de la lectura repetible predeterminada de MySQL. La  pérdida de datos es posible con lectura repetible. En particular, puede ver casos en los  que get_or_create() generará un IntegrityErrorpero el objeto no aparecerá en una get()llamada  posterior.  
+Creando tus tablas  
+Cuando Django genera el esquema, no especifica un motor de almacenamiento, por lo que las tablas se  crearán con cualquier motor de almacenamiento predeterminado para el que esté configurado su servidor  de base de datos. La solución más sencilla es configurar el motor de almacenamiento predeterminado de  su servidor de base de datos en el motor deseado.  
+Si está utilizando un servicio de alojamiento y no puede cambiar el motor de almacenamiento  predeterminado de su servidor, tiene un par de opciones.  
+ Después de crear las tablas, ejecute una instrucción para convertir una tabla en un nuevo motor  de almacenamiento (como InnoDB):ALTER TABLE 
+ ALTER TABLE <tablename> ENGINE=INNODB;  
+Esto puede ser tedioso si tiene muchas tablas.  
+ Otra opción es usar la init_commandopción para MySQLdb antes de crear sus tablas:   'OPTIONS': {  
+ 'init_command': 'SET default_storage_engine=INNODB',  
+ }  
+Esto establece el motor de almacenamiento predeterminado al conectarse a la base de datos. Una  vez creadas las tablas, debe eliminar esta opción, ya que agrega una consulta que solo se  necesita durante la creación de la tabla para cada conexión de base de datos. 
+Nombres de tablas  
+Hay problemas conocidos incluso en las últimas versiones de MySQL que pueden hacer que el caso de  un nombre de tabla se altere cuando ciertas instrucciones SQL se ejecutan bajo ciertas condiciones. Se  recomienda que utilice nombres de tablas en minúsculas, si es posible, para evitar cualquier problema que  pueda surgir de este comportamiento. Django usa nombres de tablas en minúsculas cuando genera  automáticamente nombres de tablas a partir de modelos, por lo que esto es principalmente una  consideración si está anulando el nombre de la tabla a través del db_tableparámetro.  
+Puntos de guardado  
+Tanto Django ORM como MySQL (cuando se usa el motor de almacenamiento InnoDB ) admiten puntos  de guardado de bases de datos .  
+Si utiliza el motor de almacenamiento MyISAM, tenga en cuenta que recibirá errores generados por la  base de datos si intenta utilizar los métodos relacionados con el punto de guardado de la API de  transacciones . La razón de esto es que detectar el motor de almacenamiento de una base de datos/tabla  MySQL es una operación costosa, por lo que se decidió que no valía la pena convertir dinámicamente  estos métodos en métodos no operativos en función de los resultados de dicha detección.  
+Notas sobre campos específicos  
+Campos de caracteres  
+Cualquier campo que se almacene con VARCHARtipos de columna puede tener  su max_lengthrestricción a 255 caracteres si está utilizando unique=True para el campo. Esto  afecta CharField, SlugField. Consulte la documentación de MySQL para obtener más detalles.  
+TextFieldlimitaciones  
+MySQL puede indexar solo los primeros N caracteres de una columna BLOBo . TEXTComo TextFieldno  tiene una longitud definida, no puede marcarlo como unique=True. MySQL informará: "Columna  BLOB/TEXT '<db_column>' utilizada en la especificación de clave sin una longitud de clave".  
+Compatibilidad con fracciones de segundo para campos de hora y fecha y hora ¶ 
+MySQL puede almacenar fracciones de segundo, siempre que la definición de la columna incluya una  indicación fraccionaria (p. ej DATETIME(6)., ).  
+Django no actualizará las columnas existentes para incluir fracciones de segundo si el servidor de la base  de datos lo admite. Si desea habilitarlos en una base de datos existente, depende de usted actualizar  manualmente la columna en la base de datos de destino ejecutando un comando como:  
+ALTER TABLE `your_table` MODIFY `your_datetime_column` DATETIME(6)  
+o usando una RunSQLoperación en una migración de datos .  
+TIMESTAMPcolumnas  
+Si está utilizando una base de datos heredada que contiene TIMESTAMPcolumnas, debe configurar para  evitar la corrupción de datos. asigna estas columnas a y, si habilita la compatibilidad con la zona horaria,  tanto MySQL como Django intentarán convertir los valores de UTC a la hora  
+local.USE_TZ = FalseinspectdbDateTimeField
+Bloqueo de fila con QuerySet.select_for_update() 
+MySQL y MariaDB no admiten algunas opciones para la declaración. Si se utiliza con una opción no  admitida, se genera una.SELECT ... FOR UPDATE select_for_update()NotSupportedError 
+Opción MariaDB mysql 
+SKIP LOCKED X (≥10,6) X (≥8.0.1) 
+NOWAIT X (≥10,3) X (≥8.0.1) 
+OF X (≥8.0.1) 
+NO KEY 
+Cuando lo utilice select_for_update()en MySQL, asegúrese de filtrar un conjunto de consultas con al  menos un conjunto de campos contenidos en restricciones únicas o solo con campos cubiertos por  índices. De lo contrario, se adquirirá un bloqueo de escritura exclusivo sobre la tabla completa durante la  transacción.  
+El encasillamiento automático puede causar resultados inesperados  
+Al realizar una consulta en un tipo de cadena, pero con un valor entero, MySQL forzará los tipos de todos  los valores en la tabla a un número entero antes de realizar la comparación. Si su tabla contiene los  valores y consulta por 'abc', ambas filas coincidirán. Del mismo modo, coincidirá con el valor . Por lo  tanto, los campos de tipo cadena incluidos en Django siempre convertirán el valor en una cadena antes de  usarlo en una consulta.'def'WHERE mycolumn=0WHERE mycolumn=1'abc1' 
+Si implementa campos de modelos personalizados que se heredan de Fielddirectamente,  anulan get_prep_value()o usan RawSQL, extra()o raw(), debe asegurarse de realizar el encasillado  adecuado. 
+Sitio de Administración de Django  
+La aplicación de administración de Django puede usar tus modelos para construir  automáticamente un área dentro del sitio que puedes usar para crear, consultar, actualizar y  borrar registros. Esto puede ahorrarte mucho tiempo de desarrollo, haciendo muy fácil  probar tus modelos y darte una idea de si tus datos son correctos. La aplicación de  administración también puede ser útil para manejar datos en producción, dependiendo del  estilo del sitio web. Desde el proyecto Django solo se recomienda para gestión de datos  internos (por ejemplo, solo para uso de administradores o personas internas de tu  organización), ya que como enfoque centrado en el modelo no es necesariamente la mejor  interfaz posible para todos los usuarios, exponiendo una gran cantidad de detalles  innecesarios de los modelos.  
+Toda la configuración requerida para incluir la aplicación admin en tu sitio Web fue hecha  automaticamente cuando creaste el esqueleto del proyecto (para información sobre  dependencias reales necesarias, vea los documentos de Django aquí). Como resultado, todo  lo que debes hacer para agregar tus modelos a la aplicación admin es registrarlos. Al final  de este artículo entregaremos una breve demostración sobre como puedes configurar aún  más el área de administración para mejorar la visualización de nuestros modelos de datos.  
+Después de registrar los modelos te mostraremos como crear un nuevo "administrador",  iniciar sesión en el sitio, y crear algunos libros, autores, instancias de libros, y géneros. Esto  será útil para probar las vistas y plantillas que empezaremos a crear en el siguiente tutorial.  
+Registrando los modelos  
+Primero, abre admin.py en la aplicación catálogo (/locallibrary/catalog/admin.py).  Actualmente se ve como esto — notar que ya importa django.contrib.admin:  
+from django.contrib import admin  
+# Register your models here.  
+Registra los modelos copiando el texto siguiente al final del archivo. Este simple código esta  importando los modelos y después llama a admin.site.register para registrar a cada uno de  ellos.  
+from .models import Author, Genre, Book, BookInstance  
+admin.site.register(Book)  
+admin.site.register(Author)  
+admin.site.register(Genre)  
+admin.site.register(BookInstance) 
+Nota: Si tu aceptaste el desafío de crear un modelo que represente el Lenguaje natural de un libro  (ver el artículo tutorial de modelos), importalo y registralo también!  
+Esta es la forma más simple de registrar un modelo, o modelos, con el sitio. El sitio de  administración es altamente personalizable, y hablaremos más sobre otras formas de  registrar tus modelos más abajo.  
+Creando un administrador  
+Para iniciar sesión en el sitio de administración, necesitamos una cuenta de usuario con  estado de Personal habilitado. Para ver y crear registros tambien necesitamos que este  usuario tenga permisos para administrar todos nuestros objetos. Puedes crear una cuenta  "administrador" que tenga acceso total al sitio y a todos los permisios necesarios  usando manage.py.  
+Usa el siguiente comando, en el mismo directorio de manage.py, para crear al  administrador. Deberás ingresar un nombre de usuario, dirección email, y una  contraseña fuerte.  
+python manage.py createsuperuser  
+Una vez el comando termine un nuevo administrador será agregado a la base de datos.  Ahora reinicia el servidor de desarrollo para que podamos probrar el inicio de sesión:  
+python manage.py runserver  
+Iniciar sesión y usar el sitio  
+Para iniciar sesión en el sitio, ve a la URL /admin (e.j. http://127.0.0.1:8000/admin) e ingresa  tus credenciales de id usuario y contraseña de administrador (serás redirigido a la  página login, y entonces volverás a la URL de /admin después de haber ingresado tus  datos).  
+Esta parte del sitio muestra todos tus modelos, agrupados por aplicación instalada. Puedes  hacer click en un nombre de modelo para ir a una pantalla que lista todos los registros  asociados, y además puedes hacer click sobre esos registros para editarlos. También  puedes hacer click directamente sobre el vínculo Añadir a continuación de cada modelo  para comenzar a crear un registro de ese tipo. 
+  
+  
+  
+para crear un nuevo libro, esto  
+Haz click sobre el vínculo Añadir 
+Añadir a la derecha de Books para crear un nuevo libro, esto  
+mostrará un diálogo parecido al de abajo). Nota como los títulos de cada campo, el tipo de mostrará un diálogo parecido al de abajo). Nota como los títulos de cada campo, el tipo de 
+mostrará un diálogo parecido al de abajo). Nota como los títulos de cada campo, el tipo de (si existe) corresponde con el valor que especificaste en el  
+widget usado, y el help_text (si existe) corresponde con el valor que especificaste en el  
+(si existe) corresponde con el valor que especificaste en el  
+modelo.  
+campos. Puede crear nuevos autores o géneros presionandoel  Ingresa valores para los campos. Puede crear nuevos autores o géneros presionandoel  
+campos. Puede crear nuevos autores o géneros presionandoel  a continuación del campo respectivo ( o seleccionar un valor existente de las listas si 
+botón + a continuación del campo respectivo ( o seleccionar un valor existente de las listas si 
+a continuación del campo respectivo ( o seleccionar un valor existente de las listas si Grabar y añadir otro, 
+ya las tenías creadas). Cuando termines puedes presionar 
+ya las tenías creadas). Cuando termines puedes presionar Grabar, Grabar y añadir otroo Grabar y continuar editando 
+para guardar el registro.  
+  
+  
+  
+: En este punto nos gustaría que pasaras algún tiempo añadiendo unos pocos libros, Nota: En este punto nos gustaría que pasaras algún tiempo añadiendo unos pocos libros, 
+: En este punto nos gustaría que pasaras algún tiempo añadiendo unos pocos libros, autores, y géneros (ej. Fantasía) a tu aplicación. Asegúrate de que cada autor y género incluye 
+autores, y géneros (ej. Fantasía) a tu aplicación. Asegúrate de que cada autor y género incluye 
+autores, y géneros (ej. Fantasía) a tu aplicación. Asegúrate de que cada autor y género incluye (esto hará tus vistas de lista y detalle más interesantes cuando las 
+un par de libros diferentes (esto hará tus vistas de lista y detalle más interesantes cuando las 
+(esto hará tus vistas de lista y detalle más interesantes cuando las 
+implementemos más tarde en la serie de artículos). 
+implementemos más tarde en la serie de artículos). 
+en el separador de 
+Cuando hayas terminado de añadir libros, haz click en el enlace 
+Cuando hayas terminado de añadir libros, haz click en el enlace Home en el separador de ministración. Luego haz click en el  
+arriba para regresar a la página principal de ad 
+arriba para regresar a la página principal de administración. Luego haz click en el  para desplegar la lista actual de libros (o en alguno de los otros enlaces para 
+enlace Books para desplegar la lista actual de libros (o en alguno de los otros enlaces para 
+para desplegar la lista actual de libros (o en alguno de los otros enlaces para 
+ver las listas de otros modelos). Ahora que haz añadido unos cuantos libros, la lista debería ver las listas de otros modelos). Ahora que haz añadido unos cuantos libros, la lista debería 
+ver las listas de otros modelos). Ahora que haz añadido unos cuantos libros, la lista debería talla de abajo. Se muestra el título de cada libro; que es el  
+lucir similar a la captura de pantalla de abajo. Se muestra el título de cada libro; que es el  
+talla de abajo. Se muestra el título de cada libro; que es el  
+del modelo Book que especificamos en el artículo 
+valor devuelto por el método __str__() 
+__str__() del modelo Book que especificamos en el artículo 
+anterior.  
+  
+
+Desde esta lista puedes eliminar libros marcando la casilla de verificación junto al libro que  no deseas y seleccionando la acción delete... en la lista de selección Action, y luego  presionando el botón Go. Puedes también añadir nuevos libros presionando el botón ADD  BOOK.  
+Puedes editar un libro haciendo click en su nombre en la lista. La página de edición para un  libro, como se muestra abajo, es casi idéntica a la página "Add". Las principales diferencias  son el título de la página (Change book) y la adición de los botones Delete, HISTORY y VIEW  ON SITE (este último aparece porque definimos el método get_absolute_url() en nuestro  modelo). 
+  
+  
+de la barra superior) y observa las 
+Ahora regresa a la página Home 
+Home (usando el enlace Home de la barra superior) y observa las 
+ya deberías tener algunos registros creados de cuando añadiste los 
+listas Author y Genre -- ya deberías tener algunos registros creados de cuando añadiste los 
+ya deberías tener algunos registros creados de cuando añadiste los 
+nuevos libros, pero puedes crear algunos más. 
+ar algunos más. 
+, porque estas no se crean de los libros (si bien puedes 
+Lo que no vas a tener es BookInstances 
+BookInstances, porque estas no se crean de los libros (si bien puedes 
+esta es la naturaleza de los campos ForeignKey). 
+crear un Book desde una BookInstance 
+BookInstance -- esta es la naturaleza de los campos nado para desplegar la  
+Regresa a la página Home y presiona el botón 
+y presiona el botón Add relacionado para desplegar la  
+, como se muestra abajo. Nota el largo y globalmente único Id, que 
+pantalla Add book instance, como se muestra abajo. Nota el largo y globalmente único Id, que 
+, como se muestra abajo. Nota el largo y globalmente único Id, que 
+puede ser usado para identificar inequívocamente una única copia de un libro dentro de la puede ser usado para identificar inequívocamente una única copia de un libro dentro de la 
+puede ser usado para identificar inequívocamente una única copia de un libro dentro de la biblioteca.  
+cada uno de tus libros. Establece el status  
+Crea algunos de estos registros para 
+Crea algunos de estos registros para cada uno de tus libros. Establece el status  para otros. Si el status  
+en Available para al menos algunos registros y en 
+para al menos algunos registros y en On loan para otros. Si el status  (devolución). 
+es diferente de Available, especifica también una fecha de , especifica también una fecha de Due back (devolución). 
+usar el sitio de administración. También has  
+¡Eso es todo! Has aprendido a configurar y  
+¡Eso es todo! Has aprendido a configurar y usar el sitio de administración. También has  que podremos usar una vez que 
+creado registros para Book, BookInstance 
+BookInstance, Genre y Author que podremos usar una vez que 
+creemos nuestras propias views (vistas) y templates (plantillas). 
+creemos nuestras propias views (vistas) y templates (plantillas).
